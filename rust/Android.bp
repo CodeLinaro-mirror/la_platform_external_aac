@@ -37,6 +37,7 @@ rust_ffi_static {
 rust_ffi_static {
     name: "libaac_ffi",
     crate_name: "aac_ffi",
+    edition: "2021",
 
     vendor_available: true,
     clippy_lints: "android",
