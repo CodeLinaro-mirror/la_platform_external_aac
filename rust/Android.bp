@@ -29,9 +29,6 @@ rust_ffi_static {
         "com.android.media.swcodec",
     ],
     min_sdk_version: "29",
-    export_include_dirs: [
-        "ffi/include/",
-    ],
 }
 
 rust_ffi_static {
@@ -57,4 +54,7 @@ rust_ffi_static {
         "com.android.media.swcodec",
     ],
     min_sdk_version: "29",
+    export_include_dirs: [
+        "ffi/include/",
+    ],
 }
