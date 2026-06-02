@@ -312,6 +312,7 @@ writeLoudnessInfoSetExtension(wobitbufHandle hBitstream,
 
   k = 0;
   while (pLoudnessInfoSetExtension->pLoudnessInfoSetExtType[k] != IISDRCGAINENC_UNIDRCLOUDEXT_TERM) {
+    wobitbuf_Reset(hBitstreamTmp);
     switch (pLoudnessInfoSetExtension->pLoudnessInfoSetExtType[k]) {
       case IISDRCGAINENC_UNIDRCLOUDEXT_EQ:
         wobitbufErr = wobitbuf_WriteBits(hBitstreamTmp, pLoudnessInfoSetExtension->loudnessInfoSetExtEq.loudnessInfoV1AlbumCount, 6);
@@ -329,6 +330,7 @@ writeLoudnessInfoSetExtension(wobitbufHandle hBitstream,
           if (retVal != IISDRCGAINENC_RETURN_NOERROR) return retVal;
         }
         break;
+
       default:
         for (m = 0; m < pLoudnessInfoSetExtension->pExtBitSize[k]; m++) {
           wobitbufErr = wobitbuf_WriteBits(hBitstreamTmp, 0, 1);
@@ -1243,6 +1245,7 @@ writeUniDrcConfigExtension(wobitbufHandle hBitstream,
 
   k = 0;
   while (pUniDrcConfigExtension->pUniDrcConfigExtType[k] != IISDRCGAINENC_UNIDRCCONFEXT_TERM) {
+    wobitbuf_Reset(hBitstreamTmp);
     switch (pUniDrcConfigExtension->pUniDrcConfigExtType[k]) {
       case IISDRCGAINENC_UNIDRCCONFEXT_V1:
         version = 1;
@@ -1288,6 +1291,7 @@ writeUniDrcConfigExtension(wobitbufHandle hBitstream,
         if (wobitbufErr) return IISDRCGAINENC_RETURN_ERROR_WRITEBITS;
 
         break;
+
       default:
         for (m = 0; m < pUniDrcConfigExtension->pExtBitSize[k]; m++) {
           wobitbufErr = wobitbuf_WriteBits(hBitstreamTmp, 0, 1);
