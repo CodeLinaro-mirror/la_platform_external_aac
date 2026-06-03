@@ -98,7 +98,7 @@ amm-info@iis.fraunhofer.de
 #include "mathlib.h"
 #include <string.h>
 
-#define VER_NO "02.04.22"
+#define VER_NO "02.05.00"
 
 void MathGetLibInfo(MathLibInfo* libInfo) {
   strcpy(libInfo->versionNo, VER_NO);

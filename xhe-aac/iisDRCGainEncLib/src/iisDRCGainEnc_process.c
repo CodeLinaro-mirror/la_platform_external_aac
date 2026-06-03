@@ -1035,7 +1035,9 @@ iisDRCGainEnc_open(HANDLE_IISDRCGAINENC_PARAMS *phIisDrcGainEnc_params,
         allBandGainCount += pIisDRCGainEnc_config->pUniDrcConfig->uniDrcConfigExtension.pDrcCoefficientsUniDrcV1[0].pGainSetParams[k].bandCount;
       }
     } else {
-      gainSetCount = pIisDRCGainEnc_config->pUniDrcConfig->pDrcCoefficientsUniDrc[0].gainSetCount;
+      if (pIisDRCGainEnc_config->pUniDrcConfig->drcCoefficientsUniDrcCount > 0) {
+        gainSetCount = pIisDRCGainEnc_config->pUniDrcConfig->pDrcCoefficientsUniDrc[0].gainSetCount;
+      }
       for (k = 0; k < gainSetCount; k++) {
         allBandGainCount += pIisDRCGainEnc_config->pUniDrcConfig->pDrcCoefficientsUniDrc[0].pGainSetParams[k].bandCount;
       }

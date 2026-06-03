@@ -459,6 +459,17 @@ typedef enum {
 } IIS_XHEAACENC_FRAMESAMPLES;
 
 /**********************************************************************/ /**
+ Live loudness levelling operating modes
+ General : Preserves dynamics and quality as much as possible
+ Aggressive : Prioritizes target loudness level over dynamic range and quality
+ **************************************************************************/
+typedef enum {
+  IIS_XHEAACENC_LIVE_LOUDNESS_INVALID = -1,  /**< Invalid */
+  IIS_XHEAACENC_LIVE_LOUDNESS_GENERAL = 0,   /**< Preserves dynamics and quality as much as possible */
+  IIS_XHEAACENC_LIVE_LOUDNESS_AGGRESSIVE = 1 /**< Prioritizes target loudness level over dynamic range and quality */
+} IIS_XHEAACENC_LIVE_LOUDNESS_MODE;
+
+/**********************************************************************/ /**
  The sync frame type indicates whether an access unit (AU) contains all
  information necessary for the decoder to begin decoding a bit stream.
  **************************************************************************/
