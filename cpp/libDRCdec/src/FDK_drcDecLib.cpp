@@ -177,11 +177,11 @@ static int isResetNeeded(HANDLE_DRC_DECODER hDrcDec,
   return resetNeeded;
 }
 
-static void startSelectionProcess(HANDLE_DRC_DECODER hDrcDec) {
+static DRC_DEC_ERROR startSelectionProcess(HANDLE_DRC_DECODER hDrcDec) {
   int uniDrcConfigHasChanged = 0;
   SEL_PROC_OUTPUT oldSelProcOutput = hDrcDec->selProcOutput;
 
-  if (!hDrcDec->status) return;
+  if (!hDrcDec->status) return DRC_DEC_OK;
 
   if (hDrcDec->functionalRange & DRC_DEC_SELECTION) {
     uniDrcConfigHasChanged = hDrcDec->uniDrcConfig.diff;
@@ -203,12 +203,16 @@ static void startSelectionProcess(HANDLE_DRC_DECODER hDrcDec) {
 
   if (hDrcDec->functionalRange & DRC_DEC_GAIN) {
     if (isResetNeeded(hDrcDec, oldSelProcOutput) || uniDrcConfigHasChanged) {
+      DRC_ERROR err =
       drcDec_GainDecoder_Config(hDrcDec->hGainDec, &(hDrcDec->uniDrcConfig),
                                 hDrcDec->selProcOutput.numSelectedDrcSets,
                                 hDrcDec->selProcOutput.selectedDrcSetIds,
                                 hDrcDec->selProcOutput.selectedDownmixIds);
+      if (err) return DRC_DEC_NOT_OK;
     }
   }
+
+  return DRC_DEC_OK;
 }
 
 DRC_DEC_ERROR
@@ -352,9 +356,7 @@ FDK_drcDec_Init(HANDLE_DRC_DECODER hDrcDec, const int frameSize,
 
   hDrcDec->status = DRC_DEC_INITIALIZED;
 
-  startSelectionProcess(hDrcDec);
-
-  return DRC_DEC_OK;
+  return startSelectionProcess(hDrcDec);
 }
 
 DRC_DEC_ERROR
@@ -481,9 +483,7 @@ FDK_drcDec_SetParam(HANDLE_DRC_DECODER hDrcDec,
     return DRC_DEC_INVALID_PARAM;
 
   /* All parameters need a new start of the selection process */
-  startSelectionProcess(hDrcDec);
-
-  return DRC_DEC_OK;
+  return startSelectionProcess(hDrcDec);
 }
 
 LONG FDK_drcDec_GetParam(HANDLE_DRC_DECODER hDrcDec,
@@ -598,9 +598,7 @@ FDK_drcDec_ReadUniDrcConfig(HANDLE_DRC_DECODER hDrcDec,
     hDrcDec->uniDrcConfig.diff = 1;
   }
 
-  startSelectionProcess(hDrcDec);
-
-  return DRC_DEC_OK;
+  return startSelectionProcess(hDrcDec);
 }
 
 DRC_DEC_ERROR
@@ -622,9 +620,7 @@ FDK_drcDec_ReadDownmixInstructions_Box(HANDLE_DRC_DECODER hDrcDec,
     hDrcDec->uniDrcConfig.diff = 1;
   }
 
-  startSelectionProcess(hDrcDec);
-
-  return DRC_DEC_OK;
+  return startSelectionProcess(hDrcDec);
 }
 
 DRC_DEC_ERROR
@@ -646,9 +642,7 @@ FDK_drcDec_ReadUniDrcInstructions_Box(HANDLE_DRC_DECODER hDrcDec,
     hDrcDec->uniDrcConfig.diff = 1;
   }
 
-  startSelectionProcess(hDrcDec);
-
-  return DRC_DEC_OK;
+  return startSelectionProcess(hDrcDec);
 }
 
 DRC_DEC_ERROR
@@ -670,9 +664,7 @@ FDK_drcDec_ReadUniDrcCoefficients_Box(HANDLE_DRC_DECODER hDrcDec,
     hDrcDec->uniDrcConfig.diff = 1;
   }
 
-  startSelectionProcess(hDrcDec);
-
-  return DRC_DEC_OK;
+  return startSelectionProcess(hDrcDec);
 }
 
 DRC_DEC_ERROR
@@ -693,9 +685,7 @@ FDK_drcDec_ReadLoudnessInfoSet(HANDLE_DRC_DECODER hDrcDec,
     hDrcDec->loudnessInfoSet.diff = 1;
   }
 
-  startSelectionProcess(hDrcDec);
-
-  return DRC_DEC_OK;
+  return startSelectionProcess(hDrcDec);
 }
 
 DRC_DEC_ERROR
@@ -713,9 +703,7 @@ FDK_drcDec_ReadLoudnessBox(HANDLE_DRC_DECODER hDrcDec,
     hDrcDec->loudnessInfoSet.diff = 1;
   }
 
-  startSelectionProcess(hDrcDec);
-
-  return DRC_DEC_OK;
+  return startSelectionProcess(hDrcDec);
 }
 
 DRC_DEC_ERROR
@@ -756,7 +744,8 @@ FDK_drcDec_ReadUniDrc(HANDLE_DRC_DECODER hDrcDec,
       drcDec_GainDecoder_GetDeltaTminDefault(hDrcDec->hGainDec),
       &(hDrcDec->uniDrcGain));
 
-  startSelectionProcess(hDrcDec);
+  DRC_DEC_ERROR err = startSelectionProcess(hDrcDec);
+  if (err) return err;
   if (dErr) return DRC_DEC_NOT_OK;
 
   if (_getGainStatus(&(hDrcDec->uniDrcGain))) {
