@@ -74,8 +74,10 @@ cc_test {
     srcs: [
         "libSBRdec/tests/libSBRdec_test.cpp",
     ],
-    shared_libs: [
+    static_libs: [
         "libFraunhoferAAC",
+    ],
+    shared_libs: [
         "liblog",
     ],
     local_include_dirs: [
